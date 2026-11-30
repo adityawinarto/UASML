@@ -17,8 +17,14 @@ from algos.cptc import conformal_prediction_cptc
 from algos.agaci import agaci
 from algos.dtaci import dtaci
 from algos.mvp import mvp
-from algos.pid_eci import ECI, OGD, decay_OGD
-#import algos.SPCI_class as SPCI
+try:
+    from algos.pid_eci import ECI, OGD, decay_OGD
+except ImportError:
+    ECI = OGD = decay_OGD = None
+try:
+    import algos.SPCI_class as SPCI
+except ImportError:
+    SPCI = None
 from sklearn.ensemble import RandomForestRegressor
 import torch
 
